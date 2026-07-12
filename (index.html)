@@ -1,0 +1,206 @@
+(index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+            width: 450px;
+            transition: all 0.3s ease;
+        }
+
+        /* Cute Animated Heart Drawing */
+        .heart-box {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            margin: 0 auto 30px auto;
+        }
+
+        .heart {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: #ff4d6d;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+            left: 50px;
+            animation: pulse 1.2s infinite;
+        }
+
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: #ff4d6d;
+            border-radius: 50px 50px 0 0;
+            transform: rotate(90deg);
+            transform-origin: 0 100%;
+            left: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.15); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        h1 {
+            color: #4a4a4a;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.4;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #yesBtn {
+            background-color: #2ecc71;
+            color: white;
+            z-index: 10;
+        }
+
+        #yesBtn:hover {
+            background-color: #27ae60;
+        }
+
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        #noBtn:hover {
+            background-color: #c0392b;
+        }
+
+        .celebration {
+            font-size: 3rem;
+            display: none;
+            animation: pop 0.5s ease forward;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart-box" id="heartBox">
+            <div class="heart"></div>
+        </div>
+        <h1 id="questionText">Will you marry me? 💍</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const questionText = document.getElementById('questionText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const btnContainer = document.querySelector('.btn-container');
+        const heart = document.querySelector('.heart');
+
+        // No dabane par aane wale messages
+        const noResponses = [
+            "Are you sure? 🥺",
+            "Are you really sure? 💔",
+            "Plz take time... ⏳",
+            "Ek baar aur soch lo! 🧸",
+            "Galat button daba rahe ho aap! 🛑",
+            "Maan jao na please! 🌹",
+            "Ab toh 'Yes' hi dabana padega! 😂"
+        ];
+
+        let noCount = 0;
+        let yesScale = 1;
+        let noScale = 1;
+
+        noBtn.addEventListener('click', () => {
+            if (noCount < noResponses.length) {
+                // Text change karein
+                questionText.innerText = noResponses[noCount];
+                noCount++;
+            } else {
+                // Agar bohot baar No dabaya toh No button ko gayab kar do
+                noBtn.style.display = 'none';
+                questionText.innerText = "Haha! Ab koi option nahi bacha, 'Yes' karo! 😜";
+            }
+
+            // Yes button ka size badhayein
+            yesScale += 0.35;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // No button ko thoda chhota karte jayein
+            noScale -= 0.08;
+            if(noScale > 0.4) {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Yes dabane par romantic success screen
+            questionText.innerHTML = "Yaaayyy! I knew it! 💖<br>I Love You!! 🎉✨";
+            btnContainer.innerHTML = "<div class='celebration'>👩‍❤️‍👨 🥳 🎉</div>";
+            document.querySelector('.celebration').style.display = 'block';
+            
+            // Heart ko aur fast pulse karwana
+            heart.style.animation = "pulse 0.4s infinite";
+            heart.style.background = "#d90429";
+        });
+    </script>
+</body>
+</html>
