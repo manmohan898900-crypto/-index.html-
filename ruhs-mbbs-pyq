@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUHS 1st Year MBBS PYQs 📚</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            padding: 30px 20px;
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.2);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .pdf-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 24px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .pdf-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .pdf-sub {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .btn-view {
+            display: block;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(2, 132, 199, 0.15);
+            transition: background 0.2s;
+        }
+
+        .btn-view:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>RUHS 1st Year MBBS PYQs</h1>
+            <p>Rajasthan University of Health Sciences 🩺</p>
+        </header>
+
+        <!-- BUS YEH EK CARD HAI -->
+        <div class="pdf-card">
+            <div>
+                <div class="pdf-name">All Subjects PYQs Papers</div>
+                <div class="pdf-sub">Anatomy + Physiology + Biochemistry<br>(All Years Combined PDF)</div>
+            </div>
+            
+            <!-- 🎯 BAS YAHAN NEECHE APNA LINK PASTE KARNA HAI -->
+            <a href="https://drive.google.com/file/d/1DPe4XRDyy3U-NaGiOH-HjmConHCPD-dB/view?usp=drivesdkhttps://drive.google.com/file/d/1jUEzWRXPFhCU7VNj4Tt5nF1dPblqECnS/view?usp=drivesdkhttps://drive.google.com/file/d/1ZamrcSY39Cuhs_bGLyPxcD8c4tFh5M_6/view?usp=drivesdk" class="btn-view" target="_blank">View / Download PDF 📂</a>
+        </div>
+    </div>
+
+</body>
+</html>
